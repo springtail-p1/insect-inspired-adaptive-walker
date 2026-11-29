@@ -1,23 +1,20 @@
 # Springtail P1
 
-Springtail P1 is a student engineering project exploring insect-inspired tripod gait, ultrasonic obstacle sensing, and a spring-loaded jump mechanism.
+An insect-inspired, six-legged walker developed for MEC 482. P1 combines alternating tripod gait, ultrasonic distance sensing, and a spring-loaded jump mechanism.
 
-[View the project site](https://springtail-p1.github.io/insect-inspired-adaptive-walker/)
-
-![Assembled Springtail P1 CAD model](springtail-cad.jpg)
+[Open the project website](https://springtail-p1.github.io/insect-inspired-adaptive-walker/) · [View the Inventor animation](springtail-mechanism.gif)
 
 ## Project files
 
-- [Springtail Robot Assembly Manual — Rev F](springtail-assembly-rev-f.pdf) — six sheets covering the chassis, linkages, furca, wiring, and parts list.
-- [Springtail Inventor kinematics joint sheet](springtail-inventor.pdf) — assembled views, joints, and kinematic notes for the Inventor model.
-- [Tinkercad circuit image](springtail-circuit.png) — Arduino Uno R3, three servos, two ultrasonic sensors, and an L293D-driven DC motor.
-- [Original design references](index.md) and [reference leg model](leg-hrl.ipt).
+- [Final technical report](springtail-p1-report.docx)
+- [Rev G-C2 assembly manual](springtail-assembly-rev-gc2.pdf)
+- [Hand calculations](springtail-hand-calculations.pdf) and [component buy list](springtail-buy-list.pdf)
+- [Inventor assembly and parts](springtail-inventor-files.zip), [STEP transfer package](springtail-step-package.zip), and [kinematics joint sheet](springtail-inventor.pdf)
+- [Two-sensor Arduino sketch](springtail-p1-tinkercad.ino) and [Tinkercad circuit image](springtail-circuit.png)
+- [Earlier Rev F assembly manual](springtail-assembly-rev-f.pdf) and [original design references](index.md)
 
-The Tinkercad circuit and the Inventor model document different P1 configurations from the Rev F build. The Rev F manual describes its own four-servo wiring and hinged furca mechanism, and flags rocker-servo torque for validation.
+Rev G-C2 documents the geared plunger design. The Tinkercad sketch demonstrates obstacle-based walking and a timed motor command. The Inventor animation shows the intended mechanism motion. Physical performance requires testing.
 
-## Project team
+## Team
 
-- Mohamed Ibrahim Awad
-- Abdullah Alzubaidi
-- Abdallah Arafat
-- Marjan Shadmani Fard
+Mohamed Ibrahim Awad · Abdullah Alzubaidi · Abdallah Arafat · Marjan Shadmani Fard

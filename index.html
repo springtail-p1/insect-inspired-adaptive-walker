@@ -3,106 +3,81 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Springtail P1 is a student engineering prototype for insect-inspired walking, ultrasonic sensing, and obstacle traversal.">
-<title>Springtail P1 · Insect-inspired adaptive walker</title>
+<meta name="description" content="Springtail P1 is a six-legged MEC 482 engineering prototype with alternating tripod gait, ultrasonic sensing, and a geared spring-release mechanism.">
+<title>Springtail P1 | Insect-inspired adaptive walker</title>
 <style>
-:root{color-scheme:dark;--bg:#101820;--panel:#17232d;--line:#314452;--ink:#f2f7f8;--muted:#b9cbd2;--accent:#7de1c5}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,sans-serif}
-a{color:var(--accent);text-underline-offset:.24em}
-a:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
-img{display:block;width:100%;height:auto}
-.wrap{width:min(1120px,90%);margin-inline:auto}
-header{border-bottom:1px solid var(--line)}
-.header-inner,nav,footer .wrap{display:flex;align-items:center;gap:1rem 1.5rem;flex-wrap:wrap}
-.header-inner{justify-content:space-between;min-height:74px;padding-block:.75rem}
-.brand{font-weight:750;color:var(--ink);text-decoration:none;letter-spacing:.06em}
-.brand span{display:inline-block;width:.65rem;height:.65rem;margin-right:.7rem;border:2px solid var(--accent);border-radius:50%}
-nav a,footer a{color:var(--muted);font-size:.88rem;font-weight:600;text-decoration:none}
-nav a:hover,footer a:hover{color:var(--accent);text-decoration:underline}
-.hero{padding-block:clamp(3.5rem,9vw,7.7rem) 3.8rem;background:radial-gradient(ellipse at 77% 42%,#1d373e,transparent 65%)}
-.hero-grid{display:grid;grid-template-columns:1fr 1.08fr;gap:clamp(1.7rem,5vw,4rem);align-items:center}
-.eyebrow{margin:0 0 .9rem;color:var(--accent);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;font-weight:750}
-h1,h2,h3,p,figure{margin:0}
-h1,h2,h3{line-height:1.1;letter-spacing:-.035em}
-h1{font-size:clamp(3.2rem,8vw,6.6rem);font-weight:790;line-height:.94}
-h2{font-size:clamp(2rem,4.5vw,3.4rem)}
-h3{font-size:1.28rem}
-.lead{font-size:clamp(1.05rem,2.4vw,1.35rem);color:var(--muted);max-width:39ch;margin:1.35rem 0 1.65rem}
-.button{display:inline-block;border-radius:7px;padding:.66rem 1rem;background:var(--accent);color:#10211f;font-weight:750;text-decoration:none}
-.button:hover{background:#b1f6e1}
-.figure{overflow:hidden;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
-figcaption{padding:.7rem 1rem;color:var(--muted);font-size:.85rem}
-.metrics{margin-top:2.8rem;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.metrics div{padding:1rem}
-.metrics div+div{border-left:1px solid var(--line)}
-.metrics strong{display:block;font-size:clamp(1.4rem,3vw,2.15rem);line-height:1.3}
-.metrics span{color:var(--muted);font-size:.88rem}
-section.content{padding-block:clamp(2.6rem,6vw,5rem);border-top:1px solid var(--line);scroll-margin-top:1rem}
-.section-intro{color:var(--muted);margin:1rem 0 1.6rem;max-width:70ch}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
-.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
-.card{padding:clamp(1.2rem,3vw,1.65rem);background:var(--panel);border:1px solid var(--line);border-radius:12px}
-.card p{margin-top:.7rem;color:var(--muted)}
-.card a{display:inline-block;margin-top:1rem;font-weight:700}
-.circuit img{background:#f5f6f7}
-.status{margin-top:1rem;padding:.9rem 1.2rem;border-left:3px solid var(--accent);background:var(--panel);color:var(--muted)}
-.status strong{color:var(--ink)}
-footer{border-top:1px solid var(--line);padding-block:1.4rem;color:var(--muted)}
-footer .wrap{justify-content:space-between}
-@media(max-width:740px){.hero-grid,.grid,.grid.two{grid-template-columns:1fr}.metrics div{padding:.7rem .55rem}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+:root{color-scheme:dark;--bg:#101817;--panel:#182421;--ink:#f2f5ee;--muted:#bbc8be;--accent:#b8ed9f;--line:#344740}
+*{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif} a{color:var(--accent);text-underline-offset:.22em} a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+.wrap{width:min(1150px,92%);margin-inline:auto} header,footer{border-block-end:1px solid var(--line)} header .wrap,footer .wrap,nav,.actions{display:flex;align-items:center;flex-wrap:wrap;gap:.75rem 1.35rem} header .wrap,footer .wrap{justify-content:space-between;padding-block:1rem} nav a,.brand{color:var(--ink);text-decoration:none;font-weight:660;font-size:.92rem} nav a:hover,.brand:hover{color:var(--accent)} .brand{letter-spacing:.08em}
+h1,h2,h3,p,figure{margin:0} h1,h2,h3{line-height:1.12;letter-spacing:-.035em} h1{font-size:clamp(3.3rem,8vw,7.5rem)} h2{font-size:clamp(2rem,4.5vw,3.7rem)} h3{font-size:1.22rem} p{max-width:74ch} .hero{background:radial-gradient(ellipse at 72% 45%,#213a32,transparent 60%);padding-block:clamp(2.7rem,7vw,6rem) 2.4rem} .hero-grid,.media-grid{display:grid;grid-template-columns:1fr 1.22fr;gap:clamp(1.2rem,4vw,3rem);align-items:center}
+.eyebrow{color:var(--accent);font-size:.85rem;font-weight:720;margin-bottom:.7rem} .lead{font-size:clamp(1.12rem,2.5vw,1.45rem);margin-block:1.1rem 1.6rem;color:var(--muted)} .button{display:inline-flex;align-items:center;min-height:44px;padding:.56rem .92rem;border:1px solid var(--line);border-radius:.45rem;color:var(--ink);background:var(--panel);font:inherit;font-weight:680;text-decoration:none;cursor:pointer} .button.primary{background:var(--accent);color:#122319;border-color:var(--accent)} .button:hover{border-color:var(--accent)}
+figure{border:1px solid var(--line);border-radius:.7rem;overflow:hidden;background:var(--panel)} img{display:block;width:100%;height:auto} figcaption{padding:.65rem .9rem;color:var(--muted);font-size:.88rem} .hero figure img{aspect-ratio:16/9;object-fit:cover}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);margin-top:2.2rem;border-block:1px solid var(--line)} .metrics div{padding:.8rem .65rem} .metrics div+div{border-inline-start:1px solid var(--line)} .metrics strong,.metrics span{display:block} .metrics strong{font-size:clamp(1.28rem,4vw,2.4rem)} .metrics span{font-size:.84rem;color:var(--muted)}
+section.content{padding-block:clamp(2.8rem,6vw,5rem);border-top:1px solid var(--line);scroll-margin-top:1rem} .intro{margin:1rem 0 1.5rem;color:var(--muted)} .cards,.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem} .card{padding:1.15rem;border:1px solid var(--line);border-radius:.65rem;background:var(--panel)} .card p{margin:.5rem 0;color:var(--muted)} .card ul{margin:.7rem 0 0;padding-left:1.15rem} .card li+li,details li+li{margin-top:.55rem}
+.motion img{aspect-ratio:16/10;object-fit:contain;background:#1b2223} .motion-actions{margin-top:1rem} .media-grid{align-items:start;margin-bottom:1.3rem} .media-grid p+p{margin-top:.8rem} .note{color:var(--muted)} .gallery{margin-top:1rem}.gallery img{aspect-ratio:4/3;object-fit:contain;background:#16211e}.gallery a{display:block}.circuit{max-width:900px;margin:1.2rem 0}.circuit img{background:#fff}
+details{margin-top:1rem;padding:.9rem 1.1rem;background:var(--panel);border:1px solid var(--line);border-radius:.55rem} summary{cursor:pointer;font-weight:690} footer{border-block:1px solid var(--line) 0;color:var(--muted)} .team{margin-top:.75rem}
+@media(max-width:800px){.hero-grid,.media-grid{grid-template-columns:1fr}.cards,.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}} @media(max-width:520px){.cards,.gallery{grid-template-columns:1fr}nav{gap:.55rem .85rem}} @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body id="top">
-<header><div class="wrap header-inner">
-<a class="brand" href="#top"><span aria-hidden="true"></span>SPRINGTAIL P1</a>
-<nav aria-label="Project navigation"><a href="#mechanics">Mechanics</a><a href="#circuit">Circuit</a><a href="#documents">Documents</a><a href="#team">Team</a><a href="https://github.com/springtail-p1/insect-inspired-adaptive-walker">GitHub ↗</a></nav>
-</div></header>
+<header><div class="wrap"><a class="brand" href="#top">SPRINGTAIL P1</a><nav aria-label="Project navigation"><a href="#mechanics">Mechanism</a><a href="#circuit">Circuit</a><a href="#documents">Documents</a><a href="#team">Team</a><a href="https://github.com/springtail-p1/insect-inspired-adaptive-walker">GitHub</a></nav></div></header>
 <main>
 <section class="hero" aria-labelledby="title"><div class="wrap">
 <div class="hero-grid">
-<div><p class="eyebrow">Student engineering project</p><h1 id="title">Springtail P1</h1>
-<p class="lead">An insect-inspired adaptive walker that explores alternating tripod gait, ultrasonic obstacle sensing, and a spring-loaded jump mechanism.</p>
-<a class="button" href="#documents">View project documents ↓</a></div>
-<figure class="figure"><img src="springtail-cad.jpg" width="498" height="311" alt="Three-quarter CAD view of the Springtail P1 shell and walking legs"><figcaption>Assembled P1 CAD model · Inventor joint sheet</figcaption></figure>
+<div><p class="eyebrow">MEC 482 Student Engineering Project</p><h1 id="title">Springtail P1</h1><p class="lead">A six-legged walker that uses alternating tripod support to walk and a spring-loaded plunger mechanism designed to clear low obstacles.</p><div class="actions"><a class="button primary" href="#mechanics">Watch the mechanism</a><a class="button" href="#documents">Browse project files</a></div></div>
+<figure><img src="springtail-cad.jpg" width="498" height="311" alt="Three-quarter CAD view of the assembled Springtail P1"><figcaption>Assembled CAD view</figcaption></figure>
 </div>
-<div class="metrics" aria-label="Rev F design specifications">
-<div><strong>328 mm</strong><span>Overall length</span></div>
-<div><strong>154 mm</strong><span>Foot track</span></div>
-<div><strong>≈550 g</strong><span>Estimated assembled mass</span></div>
-</div>
+<div class="metrics" aria-label="Rev G-C2 design dimensions and estimated mass"><div><strong>328 mm</strong><span>Overall length</span></div><div><strong>154 mm</strong><span>Foot track</span></div><div><strong>≈550 g</strong><span>Estimated assembly mass</span></div></div>
 </div></section>
 <section id="mechanics" class="content"><div class="wrap">
-<h2>How it moves</h2>
-<p class="section-intro">The P1 uses paired walking linkages and a central rocker to shift support between two sets of three feet. The Rev F manual documents a separate jumping mechanism for obstacle traversal.</p>
-<div class="grid">
-<article class="card"><h3>Side linkages</h3><p>Each side uses a parallelogram four-bar to move its front and rear legs together.</p></article>
-<article class="card"><h3>Middle rocker</h3><p>The middle legs share a rocker that shifts which feet carry the robot during each half of the gait.</p></article>
-<article class="card"><h3>Rev F furca</h3><p>A servo loads a hinged tail against elastic bands. A latch holds the load until the tail is released.</p></article>
+<h2>Walking and jumping mechanism</h2><p class="intro">The walking linkages and the jump drive share a chassis. The animation shows the intended motion in Inventor.</p>
+<div class="media-grid">
+<figure class="motion"><img id="mechanism-preview" src="springtail-motion-still.jpg" width="960" height="676" alt="Inventor preview of the leg linkages and spring plunger mechanism"><figcaption>CAD motion preview</figcaption></figure>
+<div><h3>Alternating tripod support</h3><p class="intro">Each side servo moves its front and rear legs together through a four-bar linkage. The center rocker lowers one middle foot while lifting the other, changing which three feet support the chassis.</p><h3>Geared spring release</h3><p class="intro">In Rev G-C2, a motor turns two slip gears on a shared shaft to load the plungers. When the open gear sectors reach the racks, the springs extend and push the plunger feet against the floor.</p><div class="actions motion-actions"><a id="motion-link" class="button primary" href="springtail-mechanism.gif">Open animation</a><a href="springtail-mechanism.gif" download>Download GIF</a></div></div>
 </div>
-<p class="status"><strong>Open design item</strong> · The Rev F manual flags rocker-servo torque for validation and lists a lever drive and a stronger servo as options.</p>
-</div></section>
+<div class="gallery">
+<figure><a href="springtail-assembled-views.png"><img loading="lazy" src="springtail-assembled-views.png" alt="Isometric, front, rear, top and bottom CAD views of an earlier assembly"></a><figcaption>Assembled views from an earlier design revision</figcaption></figure>
+<figure><a href="springtail-exploded-view.jpg"><img loading="lazy" src="springtail-exploded-view.jpg" alt="Exploded arrangement of chassis plates, shell pieces, legs, and walking links"></a><figcaption>Exploded CAD layout</figcaption></figure>
+<figure><a href="springtail-build-underside.jpg"><img loading="lazy" src="springtail-build-underside.jpg" alt="Physical prototype underside with side link bars and center rocker"></a><figcaption>Physical assembly of the walking linkage · <a href="springtail-build-top.jpg">Upper chassis photo</a></figcaption></figure>
+</div></div></section>
 <section id="circuit" class="content"><div class="wrap">
-<h2>Tinkercad circuit</h2>
-<p class="section-intro">The simulated setup uses an Arduino Uno R3, two HC-SR04 ultrasonic sensors, three servos, and an L293D driver for a DC motor. The Rev F physical assembly instead specifies four servos and a different pin map.</p>
-<figure class="figure circuit"><a href="springtail-circuit.png" aria-label="Open the full-size Tinkercad circuit image"><img src="springtail-circuit.png" width="1528" height="635" loading="lazy" alt="Wired Tinkercad circuit with Arduino Uno, three servos, two ultrasonic sensors, and a motor driver on a breadboard"></a><figcaption>Tinkercad circuit export · Select the image for a full-size view.</figcaption></figure>
+<h2>Sensors and control</h2><p class="intro">The Tinkercad circuit uses an Arduino Uno, two HC-SR04 ultrasonic sensors, three servos, and an L293D motor driver. In automatic mode the front sensor selects the walking sweep or requests a timed motor command. The rear sensor is read when the operator requests a sensor report.</p>
+<figure class="circuit"><a href="springtail-circuit.png"><img loading="lazy" src="springtail-circuit.png" width="1528" height="635" alt="Tinkercad wiring diagram with Arduino Uno, two ultrasonic sensors, three servos and motor driver"></a><figcaption>Tinkercad circuit export</figcaption></figure>
+<p class="note">The hardware plan uses a DRV8833 motor driver and specifies a Hall sensor to confirm the plunger ready position. The timed simulation shows the motor command. Physical recharge and landing performance require bench tests.</p>
+<div class="actions motion-actions"><a class="button" href="https://www.tinkercad.com/things/9tpABqXVHeX-okkkkkkkk/editel?returnTo=https%3A%2F%2Fwww.tinkercad.com%2Fdashboard">Open Tinkercad</a><a href="springtail-p1-tinkercad.ino" download>Download Arduino sketch</a></div>
 </div></section>
 <section id="documents" class="content"><div class="wrap">
-<h2>Project documents</h2>
-<p class="section-intro">The assembly manual and joint sheet cover different P1 mechanisms. The manual describes the Rev F furca assembly, and the Inventor sheet includes a geared plunger model.</p>
-<div class="grid two">
-<article class="card"><h3>Assembly manual · Rev F</h3><p>Six sheets covering the general arrangement, chassis, walking linkage, furca, wiring, and parts list.</p><a href="springtail-assembly-rev-f.pdf">Open assembly manual (PDF) ↗</a></article>
-<article class="card"><h3>Inventor kinematics</h3><p>Three pages with assembled CAD views, the joint schedule, linkage geometry, and simulation notes.</p><a href="springtail-inventor.pdf">Open Inventor joint sheet (PDF) ↗</a></article>
+<h2>Project documents</h2><p class="intro">Use the Rev G-C2 assembly manual with the current report and hand calculations. Older design files are available below for comparison.</p>
+<div class="cards">
+<article class="card"><h3>Report and calculations</h3><ul><li><a href="springtail-p1-report.docx" download>Final technical report · Word</a></li><li><a href="springtail-hand-calculations.pdf">Engineering hand calculations · PDF</a></li><li><a href="springtail-buy-list.pdf">Component buy list · PDF</a></li></ul></article>
+<article class="card"><h3>Assembly and CAD</h3><ul><li><a href="springtail-assembly-rev-gc2.pdf">Assembly manual · Rev G-C2</a></li><li><a href="springtail-inventor.pdf">Inventor kinematics joint sheet</a></li><li><a href="springtail-inventor-files.zip" download>Inventor assembly and part files · ZIP</a></li><li><a href="springtail-p1-assembly.iam" download>Submitted Inventor assembly · IAM</a></li><li><a href="springtail-step-package.zip" download>STEP transfer package · ZIP</a></li></ul></article>
+<article class="card"><h3>Electronics and code</h3><ul><li><a href="springtail-p1-tinkercad.ino" download>Two-sensor Tinkercad sketch</a></li><li><a href="springtail-circuit.png">Tinkercad circuit image</a></li><li><a href="https://www.tinkercad.com/things/9tpABqXVHeX-okkkkkkkk/editel?returnTo=https%3A%2F%2Fwww.tinkercad.com%2Fdashboard">Tinkercad project</a></li></ul></article>
 </div>
+<details><summary>Earlier revisions and design files</summary><ul><li><a href="springtail-assembly-rev-f.pdf">Rev F manual for the earlier hinged tail</a></li><li><a href="springtail-programming-guide.md">Earlier programming guide</a></li><li><a href="springtail-earlier-controller.ino" download>Earlier Arduino controller sketch</a></li><li><a href="https://github.com/springtail-p1/insect-inspired-adaptive-walker/blob/main/index.md">Original design references</a></li><li><a href="leg-hrl.ipt" download>Reference leg model</a></li></ul></details>
+<details><summary>Research papers</summary><ul><li><a href="https://doi.org/10.1073/pnas.2211283119">Ortega-Jimenez et al. · Directional takeoff and landing in springtails</a></li><li><a href="https://doi.org/10.1126/scirobotics.adp7854">Ramirez Serrano et al. · Springtail-inspired walking and jumping microrobot</a></li><li><a href="https://doi.org/10.1109/ICRA57147.2024.10610130">Singh et al. · Autonomous springtail-inspired jumping and crawling</a></li><li><a href="https://doi.org/10.1002/aisy.202400024">Pan et al. · Tumro jumping robot</a></li><li><a href="https://faculty.washington.edu/minster/files/wang_talwekar_fuller_directhop_iros2026.pdf">Wang et al. · DirectHop jumping robot</a></li><li><a href="https://doi.org/10.7554/eLife.65878">Chun et al. · Tripod gait and speed control in fruit flies</a></li></ul></details>
 </div></section>
-<section id="team" class="content"><div class="wrap">
-<h2>Project team</h2>
-<p class="section-intro">Mohamed Ibrahim Awad · Abdullah Alzubaidi · Abdallah Arafat · Marjan Shadmani Fard</p>
-<a href="https://github.com/springtail-p1/insect-inspired-adaptive-walker/blob/main/index.md">Read the team’s original design references ↗</a>
-</div></section>
+<section id="team" class="content"><div class="wrap"><h2>Project team</h2><p class="team">Mohamed Ibrahim Awad · Abdullah Alzubaidi · Abdallah Arafat · Marjan Shadmani Fard</p></div></section>
 </main>
-<footer><div class="wrap"><span>Springtail P1 · Insect-inspired adaptive walker</span><a href="https://github.com/springtail-p1/insect-inspired-adaptive-walker">Project repository ↗</a></div></footer>
-</body>
-</html>
+<footer><div class="wrap"><span>Springtail P1 · MEC 482</span><a href="https://github.com/springtail-p1/insect-inspired-adaptive-walker">Project repository</a></div></footer>
+<script>
+const animationLink = document.getElementById('motion-link');
+const preview = document.getElementById('mechanism-preview');
+const still = preview.getAttribute('src');
+let playing = false;
+animationLink.textContent = 'Play animation';
+animationLink.addEventListener('click', event => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  playing = !playing;
+  preview.src = playing ? animationLink.getAttribute('href') : still;
+  animationLink.textContent = playing ? 'Stop animation' : 'Play animation';
+});
+preview.addEventListener('error', () => {
+  if (playing) {
+    playing = false;
+    preview.src = still;
+    animationLink.textContent = 'Open animation';
+  }
+});
+</script>
+</body></html>
