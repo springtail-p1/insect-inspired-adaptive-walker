@@ -6,7 +6,6 @@ An insect-inspired, six-legged walker developed for MEC 482. P1 combines alterna
 
 ## Project files
 
-- [Final technical report](springtail-p1-report.docx)
 - [Rev G-C2 assembly manual](springtail-assembly-rev-gc2.pdf)
 - [Hand calculations](springtail-hand-calculations.pdf) and [component buy list](springtail-buy-list.pdf)
 - [Inventor assembly and parts](springtail-inventor-files.zip), [STEP transfer package](springtail-step-package.zip), and [kinematics joint sheet](springtail-inventor.pdf)
